@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="ACHCHU - Your trusted online shopping destination for Electronics, Fashion, Home, and more. Best prices and fast delivery.">
+    <title>ACHCHU - Online Shopping Store</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Home Specific Extras */
+        .hero {
+            background: linear-gradient(120deg, #fdfbfb 0%, #ebedee 100%);
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-radius: 0 0 50px 50px;
+            margin-top: 0;
+            box-shadow: none;
+        }
+
+        .hero-blob {
+            position: absolute;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            opacity: 0.1;
+            filter: blur(40px);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            background: transparent;
+            box-shadow: none;
+            padding: 0;
+        }
+
+        .hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 3.5rem;
+            background: -webkit-linear-gradient(45deg, #2874f0, #e91e63);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #555;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero .cta-button {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            background: linear-gradient(90deg, var(--primary-color), #00d2ff);
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .hero .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(40, 116, 240, 0.4);
+        }
+
+        .features {
+            background: transparent;
+            box-shadow: none;
+            margin-top: -40px;
+            position: relative;
+            z-index: 3;
+            max-width: 1100px;
+        }
+
+        .feature {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .feature:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.5rem;
+            margin: 60px 0 30px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html">🛍️ ACHCHU</a>
+            </div>
+            <div class="menu-btn" onclick="toggleMenu()">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link" style="color: #fff; border-bottom: 2px solid white;">Home</a>
+                </li>
+                <li><a href="about.html" class="nav-link">About Us</a></li>
+                <li><a href="#products" class="nav-link">Products</a></li>
+                <li><a href="cart.html" class="nav-link">Cart <span id="cart-count">(0)</span></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-blob" style="top: -50px; left: -50px; animation: float 6s infinite ease-in-out;"></div>
+        <div class="hero-blob"
+            style="bottom: -50px; right: -50px; animation: float 8s infinite ease-in-out reverse; background: linear-gradient(to right, #ff9f00, #fb641b);">
+        </div>
+
+        <div class="hero-content">
+            <h1>Big Savings on Top Brands</h1>
+            <p>Experience the new era of shopping. Get the best deals on Electronics, Fashion, and more with lightning
+                fast delivery.</p>
+            <button class="cta-button" onclick="scrollToProducts()">Shop Now</button>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features animate-on-scroll">
+        <div class="feature">
+            <div class="feature-icon">🚚</div>
+            <h3>Free Delivery</h3>
+            <p>On orders above ₹500</p>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">✅</div>
+            <h3>Quality Assured</h3>
+            <p>100% Original Products</p>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">💰</div>
+            <h3>Best Offers</h3>
+            <p>Daily Deals & Discounts</p>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">🔒</div>
+            <h3>Secure Payment</h3>
+            <p>100% Safe Transactions</p>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <h2 class="section-title animate-on-scroll">Latest Products</h2>
+        <div class="filters animate-on-scroll">
+            <input type="text" id="searchInput" placeholder="Search for products, brands and more" class="search-box">
+            <select id="categoryFilter" class="filter-select">
+                <option value="all">All Categories</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Clothing">Clothing</option>
+                <option value="Books">Books</option>
+                <option value="Home">Home</option>
+                <option value="Sports">Sports</option>
+            </select>
+            <select id="sortFilter" class="filter-select">
+                <option value="newest">Sort By: Newest</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+            </select>
+        </div>
+        <div class="products-grid" id="productsGrid">
+            <!-- Products will be inserted here by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Cart Modal (Still kept for home page quick view if needed, but nav links to page) -->
+    <!-- We can remove it or keep it hidden. Let's keep it but it won't be triggered by main nav anymore -->
+    <div id="cartModal" class="cart-modal">
+        <div class="cart-content">
+            <span class="close" onclick="toggleCart()"
+                style="float:right; cursor:pointer; font-size:24px;">&times;</span>
+            <h2>My Cart</h2>
+            <div id="cartItems" class="cart-items">
+                <!-- Cart items will be inserted here -->
+            </div>
+            <div class="cart-summary">
+                <h3>Price Details</h3>
+                <p>Subtotal: <span id="subtotal">₹0</span></p>
+                <p>Delivery Charges: <span id="shipping">₹99</span></p>
+                <p>Tax (5%): <span id="tax">₹0</span></p>
+                <h4 style="font-size: 18px; margin-top: 10px; border-top: 1px dashed #ccc; padding-top: 10px;">Total
+                    Amount: <span id="total">₹0</span></h4>
+                <button class="checkout-btn" onclick="checkout()">PLACE ORDER</button>
+                <button class="continue-btn" onclick="toggleCart()">Shop More</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer animate-on-scroll">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4 style="color: #878787;">ABOUT</h4>
+                <ul>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4 style="color: #878787;">HELP</h4>
+                <ul>
+                    <li><a href="#">Payments</a></li>
+                    <li><a href="#">Shipping</a></li>
+                    <li><a href="#">Cancellation & Returns</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4 style="color: #878787;">POLICY</h4>
+                <ul>
+                    <li><a href="#">Return Policy</a></li>
+                    <li><a href="#">Terms of Use</a></li>
+                    <li><a href="#">Security</a></li>
+                    <li><a href="#">Privacy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4 style="color: #878787;">SOCIAL</h4>
+                <ul>
+                    <li><a href="https://instagram.com/achchu.in" target="_blank">Instagram</a></li>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">YouTube</a></li>
+                </ul>
+            </div>
+        </div>
+        <div style="border-top: 1px solid #454d5e; padding: 25px 0; margin-top: 40px; text-align: center;">
+            <p style="color: #fff; font-size: 14px;">&copy; 2026 Achchu.in</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
